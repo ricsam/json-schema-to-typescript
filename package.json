@@ -1,6 +1,6 @@
 {
   "name": "@ricsam/json-schema-to-typescript",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Generate TypeScript types from JSON Schema definitions",
   "author": "Richard Samuelsson",
   "license": "MIT",
