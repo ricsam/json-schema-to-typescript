@@ -137,12 +137,13 @@ const buildPackage = async () => {
 
   // Build root index.ts
   const buildRootIndex = async (type: 'cjs' | 'mjs') => {
-    await bunBuildFile(path.join(packageDir, 'index.ts'), '', type);
+    return bunBuildFile(path.join(packageDir, 'index.ts'), '', type);
   };
 
   // Recursive build function for all .ts files in src
   const runBunBundleRec = async (type: 'cjs' | 'mjs') => {
     const tsGlob = new Glob('**/*.ts');
+    let allSuccess = true;
     for await (const file of tsGlob.scan({
       cwd: path.join(packageDir, 'src'),
     })) {
@@ -152,9 +153,12 @@ const buildPackage = async () => {
       }
       // Get the directory part of the relative path to preserve folder structure
       const relativeDir = path.dirname(file);
-      await bunBuildFile(path.join(packageDir, 'src', file), path.join('src', relativeDir), type);
+      const success = await bunBuildFile(path.join(packageDir, 'src', file), path.join('src', relativeDir), type);
+      if (!success) {
+        allSuccess = false;
+      }
     }
-    return true;
+    return allSuccess;
   };
 
   // Build all formats in parallel
