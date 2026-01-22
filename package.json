@@ -1,14 +1,32 @@
 {
   "name": "@ricsam/json-schema-to-typescript",
+  "version": "0.0.1",
+  "description": "Generate TypeScript types from JSON Schema definitions",
+  "author": "Richard Samuelsson",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ricsam/json-schema-to-typescript.git"
+  },
+  "keywords": [
+    "json-schema",
+    "typescript",
+    "codegen",
+    "types",
+    "schema"
+  ],
   "module": "index.ts",
   "type": "module",
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build": "bun build index.ts --outdir ./dist --target=bun",
+    "build:npm": "bun scripts/build.ts"
   },
   "dependencies": {
     "lodash": "4"
   },
   "devDependencies": {
+    "@changesets/cli": "latest",
     "@types/bun": "latest",
     "@types/lodash": "^4.17.7",
     "@types/json-schema": "^7.0.15"
