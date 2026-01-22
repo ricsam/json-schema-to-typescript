@@ -2,8 +2,16 @@
   "name": "@ricsam/json-schema-to-typescript",
   "module": "index.ts",
   "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lodash": "4"
+  },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/lodash": "^4.17.7",
+    "@types/json-schema": "^7.0.15"
   },
   "peerDependencies": {
     "typescript": "^5"
